@@ -8,6 +8,7 @@ import (
 
 	"github.com/tycheg/reasonr-engine/server"
 	_ "github.com/tycheg/reasonr-kafka/src"
+	_ "github.com/tycheg/reasonr-mobile/driver"
 	_ "github.com/tycheg/reasonr-mongodb/src"
 	_ "github.com/tycheg/reasonr-postgres/src"
 	_ "github.com/tycheg/reasonr-stateless/src"
