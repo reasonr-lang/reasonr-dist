@@ -6,6 +6,7 @@ package main
 import (
 	"os"
 
+	_ "github.com/tycheg/reasonr-clickhouse/src"
 	"github.com/tycheg/reasonr-engine/server"
 	_ "github.com/tycheg/reasonr-kafka/src"
 	_ "github.com/tycheg/reasonr-mobile/driver"

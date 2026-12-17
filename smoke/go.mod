@@ -3,6 +3,7 @@ module reasonr.local/smoke
 go 1.27.4
 
 require (
+	github.com/tycheg/reasonr-clickhouse v0.7.8
 	github.com/tycheg/reasonr-engine/port v0.7.8
 	github.com/tycheg/reasonr-kafka v0.7.8
 	github.com/tycheg/reasonr-mongodb v0.7.8
