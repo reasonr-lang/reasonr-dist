@@ -13,6 +13,7 @@ import (
 
 	"github.com/tycheg/reasonr-engine/port/registry"
 
+	_ "github.com/tycheg/reasonr-clickhouse/src"
 	_ "github.com/tycheg/reasonr-kafka/src"
 	_ "github.com/tycheg/reasonr-mongodb/src"
 	_ "github.com/tycheg/reasonr-postgres/src"
