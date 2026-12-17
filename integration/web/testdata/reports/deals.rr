@@ -7,19 +7,42 @@ value Row
 value DealRef
   dealId Deal.Id
 
-## A deal: its manager and its source, either may be none
+value Scored
+  who string
+  score int
+
+## A deal: its manager and its source, either may be none; its signing day
 aggregate Deal
   id uuid
   manager string?
   source string?
+  signing date?
+
+  index bySigning(signing)
 
   @create
-  command(admin) Open(managerName string?, sourceName string?)
-    opened(managerName: managerName, sourceName: sourceName)
+  command(admin) Open(managerName string?, sourceName string?, signOn date? = none)
+    opened(managerName: managerName, sourceName: sourceName, signOn: signOn)
 
-  event opened(managerName string?, sourceName string?)
+  event opened(managerName string?, sourceName string?, signOn date? = none)
     manager = managerName
     source = sourceName
+    signing = signOn
+
+  ## The deals signed in a period: a deal without the day is not in one
+  query(admin) Signed(from date?, to date?, pageReq PageRequest) page<DealRef>
+    return [Deal]
+      .where(signing >= from? && signing <= to?)
+      .sort(signing)
+      .page(pageReq)
+      .select(DealRef(dealId: id))
+
+  ## The managers with a score each, a page the query builds
+  query(admin) Scores(pageReq PageRequest) page<Scored>
+    let rows list<Scored> = []
+    for r in Deal.Cold(onlySource: none)
+      rows = rows.with(Scored(who: r.who, score: r.deals * 10))
+    return pageOf(items: rows)
 
   ## The deals of every manager whose name starts at prefix, for a download
   query(admin) ByManager(prefix string) stream<Row>

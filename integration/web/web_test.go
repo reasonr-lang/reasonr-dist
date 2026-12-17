@@ -176,7 +176,8 @@ func copyDir(t *testing.T, from, to string) {
 // TestReports: a model's reports through every driver (compiler plan
 // 0047): a stream empty and of two, read through its download's filter on
 // the web; a deal without a source is not counted by a condition on it; a
-// query's answer in a given, asked as its caller.
+// query's answer in a given, asked as its caller; a period over an
+// optional field; a page a query builds.
 func TestReports(t *testing.T) {
 	if testing.Short() {
 		t.Skip("a browser and a server build")
@@ -196,7 +197,7 @@ func TestReports(t *testing.T) {
 	if err := json.Unmarshal(out.Bytes(), &rep); err != nil || code != 0 || len(rep.Models) != 1 {
 		t.Fatalf("code %d: %v\n%s\n%s", code, err, out.String(), errb.String())
 	}
-	if m := rep.Models[0]; m.Failed != 0 || m.Passed != 4 {
+	if m := rep.Models[0]; m.Failed != 0 || m.Passed != 6 {
 		t.Errorf("%+v\n%s", m, out.String())
 	}
 }

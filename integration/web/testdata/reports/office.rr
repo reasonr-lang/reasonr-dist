@@ -15,6 +15,17 @@ screen Deals
     who
     deals
 
+  Table(Deal.Signed)
+    Filters
+      from
+      to
+    Columns
+      dealId
+  Table(Deal.Scores)
+    Columns
+      who
+      score
+
 @platforms(web)
 app(admin) Office
   Menu

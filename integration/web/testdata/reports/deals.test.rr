@@ -35,3 +35,23 @@ test "A query's answer in given"
     [d3].Open(managerName: "boris", sourceName: none).as(admin)
   then
     Deal.All().as(admin).contains(dealId: first ?? d2)
+
+test "A period of signing leaves out the deals without the day"
+  given
+    [d1].Open(managerName: "anna", sourceName: "CALL", signOn: date"2026-03-01").as(admin)
+    [d2].Open(managerName: "anna", sourceName: "CALL", signOn: date"2026-05-01").as(admin)
+  when
+    [d3].Open(managerName: "boris", sourceName: none).as(admin)
+  then
+    Deal.Signed(from: date"2026-02-01", to: date"2026-04-01").as(admin).contains(dealId: d1)
+    Deal.Signed(from: date"2026-02-01", to: date"2026-04-01").as(admin).excludes(dealId: d2)
+    Deal.Signed(from: date"2026-02-01").as(admin).excludes(dealId: d3)
+    Deal.Signed().as(admin).contains(dealId: d3)
+
+test "A page the query builds"
+  given
+    [d1].Open(managerName: "anna", sourceName: "CALL").as(admin)
+  when
+    [d2].Open(managerName: "anna", sourceName: "CALL").as(admin)
+  then
+    Deal.Scores().as(admin).contains(who: "anna", score: 20)
