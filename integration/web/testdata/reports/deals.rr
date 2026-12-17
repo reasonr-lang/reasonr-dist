@@ -1,0 +1,43 @@
+role admin
+
+value Row
+  who string
+  deals int
+
+value DealRef
+  dealId Deal.Id
+
+## A deal: its manager and its source, either may be none
+aggregate Deal
+  id uuid
+  manager string?
+  source string?
+
+  @create
+  command(admin) Open(managerName string?, sourceName string?)
+    opened(managerName: managerName, sourceName: sourceName)
+
+  event opened(managerName string?, sourceName string?)
+    manager = managerName
+    source = sourceName
+
+  ## The deals of every manager whose name starts at prefix, for a download
+  query(admin) ByManager(prefix string) stream<Row>
+    return [Deal.opened]
+      .where(managerName != none && managerName >= prefix)
+      .group(who: managerName)
+      .select(Row(who: who, deals: count()))
+
+  ## The cold deals by manager: a deal without a source is not cold
+  query(admin) Cold(onlySource string?) list<Row>
+    return [Deal.opened]
+      .where(managerName != none && sourceName == "CALL" && (onlySource == none || sourceName == onlySource))
+      .group(who: managerName)
+      .limit(10)
+      .select(Row(who: who, deals: count()))
+
+  ## Every deal
+  query(admin) All(pageReq PageRequest) page<DealRef>
+    return [Deal]
+      .page(pageReq)
+      .select(DealRef(dealId: id))

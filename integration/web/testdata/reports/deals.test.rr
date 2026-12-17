@@ -1,0 +1,37 @@
+let d1 = new Deal.Id
+let d2 = new Deal.Id
+let d3 = new Deal.Id
+
+test "An empty stream"
+  when
+    Deal.ByManager(prefix: "z").as(admin)
+  then
+    excludes(who: "anna")
+
+test "A stream of two through its download's filter"
+  given
+    [d1].Open(managerName: "anna", sourceName: "CALL").as(admin)
+  when
+    [d2].Open(managerName: "boris", sourceName: none).as(admin)
+  then
+    Deal.ByManager(prefix: "a").as(admin).contains(who: "anna", deals: 1)
+    Deal.ByManager(prefix: "a").as(admin).contains(who: "boris", deals: 1)
+
+test "A deal without a source is not cold"
+  given
+    [d1].Open(managerName: "anna", sourceName: "CALL").as(admin)
+  when
+    [d2].Open(managerName: "anna", sourceName: none).as(admin)
+  then
+    Deal.Cold().as(admin).contains(who: "anna", deals: 1)
+    Deal.Cold(onlySource: "WEB").as(admin).excludes(who: "anna")
+
+test "A query's answer in given"
+  given
+    [d1].Open(managerName: "anna", sourceName: "CALL").as(admin)
+    let all = Deal.All().as(admin)
+    let first = all.items.first?.dealId
+  when
+    [d3].Open(managerName: "boris", sourceName: none).as(admin)
+  then
+    Deal.All().as(admin).contains(dealId: first ?? d2)

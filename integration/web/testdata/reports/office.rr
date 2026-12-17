@@ -1,0 +1,21 @@
+## Deals by manager
+screen Deals
+  Form(Deal.Open)
+    managerName
+    sourceName
+  ExportButton(Deal.ByManager, format: "csv")
+    Filters
+      prefix
+  Table(Deal.All)
+    Columns
+      dealId
+  List(Deal.Cold)
+    Filters
+      onlySource
+    who
+    deals
+
+@platforms(web)
+app(admin) Office
+  Menu
+    Deals

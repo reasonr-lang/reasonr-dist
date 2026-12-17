@@ -172,3 +172,31 @@ func copyDir(t *testing.T, from, to string) {
 		t.Fatal(err)
 	}
 }
+
+// TestReports: a model's reports through every driver (compiler plan
+// 0047): a stream empty and of two, read through its download's filter on
+// the web; a deal without a source is not counted by a condition on it; a
+// query's answer in a given, asked as its caller.
+func TestReports(t *testing.T) {
+	if testing.Short() {
+		t.Skip("a browser and a server build")
+	}
+	if err := probe(); err != nil {
+		t.Skipf("no browser: %v (reasonrd web install)", err)
+	}
+	bin := filepath.Join(t.TempDir(), "reasonrd")
+	build := exec.Command("go", "build", "-o", bin, "github.com/tycheg/reasonr-dist/cmd/reasonrd")
+	if b, err := build.CombinedOutput(); err != nil {
+		t.Fatalf("building reasonrd: %v\n%s", err, b)
+	}
+	out, errb, code := reasonrd(bin, "test", "--driver", "memory,api,web", "--timeout", "30s", "--format", "json", filepath.Join("testdata", "reports"))
+	var rep struct {
+		Models []struct{ Passed, Failed int }
+	}
+	if err := json.Unmarshal(out.Bytes(), &rep); err != nil || code != 0 || len(rep.Models) != 1 {
+		t.Fatalf("code %d: %v\n%s\n%s", code, err, out.String(), errb.String())
+	}
+	if m := rep.Models[0]; m.Failed != 0 || m.Passed != 4 {
+		t.Errorf("%+v\n%s", m, out.String())
+	}
+}
