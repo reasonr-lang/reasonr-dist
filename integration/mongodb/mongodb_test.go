@@ -125,12 +125,14 @@ func catalog(t *testing.T) kind.Programs {
 	return p
 }
 
-// TestScenarios: the acceptance tests of the RFC examples on the kernel with the MongoDB store.
+// TestScenarios: the acceptance tests of the RFC examples and of the
+// engine's models of scopes (compiler plan 0049, T3), text indexes and
+// files on the kernel with the MongoDB store.
 func TestScenarios(t *testing.T) {
 	if os.Getenv("REASONR_TEST_MONGODB") == "" {
 		t.Skip("REASONR_TEST_MONGODB is not set")
 	}
-	for _, c := range []struct{ dir, tenant string }{{"taxi", ""}, {"taxi", "acme"}, {"bank", ""}} {
+	for _, c := range []struct{ dir, tenant string }{{"taxi", ""}, {"taxi", "acme"}, {"bank", ""}, {"scopes", ""}, {"rolescopes", ""}, {"aclroles", ""}, {"textsearch", ""}, {"files", ""}} {
 		t.Run(c.dir+c.tenant, func(t *testing.T) {
 			m, err := reasonr.Build(kindtest.ModelDir(c.dir), reasonr.Options{Extension: c.tenant, Test: true})
 			if err != nil {
