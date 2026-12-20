@@ -38,6 +38,7 @@ require (
 	github.com/twmb/franz-go/pkg/kmsg v1.15.2 // indirect
 	github.com/tycheg/reasonr-compiler v0.7.11 // indirect
 	github.com/tycheg/reasonr-engine v0.7.11 // indirect
+	github.com/tycheg/reasonr-web/desktop v0.7.11 // indirect
 	github.com/xdg-go/scram v1.4.0 // indirect
 	github.com/xdg-go/stringprep v1.0.5 // indirect
 	github.com/youmark/pkcs8 v0.0.0-20240726163527-a2c0da244d78 // indirect
