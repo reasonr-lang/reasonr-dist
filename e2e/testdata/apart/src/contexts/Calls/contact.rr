@@ -1,0 +1,25 @@
+# apart/contexts/Calls/contact.rr
+
+## A person's contact for calls: the phone copied from People, sealed
+## under this process's own key
+aggregate Contact
+  id uuid
+  @sensitive phone string?
+
+  command note(@sensitive contactPhone string?)
+    noted(contactPhone: contactPhone)
+
+  event noted(@sensitive contactPhone string?)
+    phone = contactPhone
+
+  ## A contact's phone
+  @mcp(hidden)
+  query(admin) Card(contactId Contact.Id) ContactCard
+    let c = [contactId]
+    if c == none
+      return ContactCard(phone: none)
+    return ContactCard(phone: c.phone)
+
+## What a contact shows
+value ContactCard
+  @sensitive phone string?

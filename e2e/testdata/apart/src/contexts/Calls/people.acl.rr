@@ -1,0 +1,5 @@
+# apart/contexts/Calls/people.acl.rr
+
+acl People
+  on People.Person.registered
+    [Contact.Id(id)].note(contactPhone: newPhone)
