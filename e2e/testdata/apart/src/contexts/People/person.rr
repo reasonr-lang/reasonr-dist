@@ -1,0 +1,16 @@
+# apart/contexts/People/person.rr
+
+role admin
+
+## A person with a phone, which is personal: the bus carries it to the
+## Calls process sealed, with its key's envelope
+aggregate Person
+  id uuid
+  @sensitive phone string?
+
+  @mcp(hidden)
+  command(admin) Register(@sensitive newPhone string)
+    registered(newPhone: newPhone)
+
+  event registered(@sensitive newPhone string?)
+    phone = newPhone

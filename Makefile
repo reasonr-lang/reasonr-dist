@@ -18,7 +18,7 @@ OS = $$($(GO) env GOOS)
 ARCH = $$($(GO) env GOARCH)
 IMAGE ?= ghcr.io/tycheg/reasonrd
 
-.PHONY: all check modules main main-check install-check ui fmt-check vet lint test test-race install release smoke image pg-up pg-down mongo-up mongo-down kafka-up kafka-down vault-up vault-down
+.PHONY: all check modules main main-check install-check ui fmt-check vet lint test test-flags test-race install release smoke image pg-up pg-down mongo-up mongo-down kafka-up kafka-down vault-up vault-down
 
 all: check
 
@@ -56,6 +56,13 @@ lint:
 
 test: modules
 	$(GO) test -count=1 ./...
+
+# The end-to-end tests once more for each framework flag set the other way
+# (compiler plan 0056, F1): REASONR_FLAGS=name or -name.
+test-flags: modules
+	@for f in $$($(GO) run ./cmd/reasonrd flags --flipped); do \
+		echo "REASONR_FLAGS=$$f"; REASONR_FLAGS=$$f $(GO) test -count=1 ./e2e/ || exit 1; \
+	done
 
 test-race: modules
 	$(GO) test -race -count=1 ./...
