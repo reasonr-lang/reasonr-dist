@@ -2,9 +2,11 @@ package e2e
 
 import (
 	"context"
+	"encoding/base64"
 	"encoding/json"
 	"fmt"
 	"maps"
+	"net/http"
 	"os"
 	"path/filepath"
 	"slices"
@@ -261,4 +263,73 @@ func describe(rs []*kgo.Record) string {
 		fmt.Fprintf(&b, "%s %s %s %s %s\n", r.Topic, header(r, "ce_id"), header(r, "ce_type"), r.Key, r.Value)
 	}
 	return b.String()
+}
+
+// TestKafkaHub: two processes on one PostgreSQL store share the
+// notification hub over Kafka (compiler plan 0049, T4) — a notification a
+// command of one makes reaches a WebSocket of the other, with no hub of the
+// main store.
+func TestKafkaHub(t *testing.T) {
+	addr := os.Getenv("REASONR_TEST_KAFKA")
+	if addr == "" {
+		t.Skip("REASONR_TEST_KAFKA is not set")
+	}
+	cfg, _ := pgSetup(t, "  default: {}")
+	topic := fmt.Sprintf("reasonrd-hub-%d", time.Now().UnixNano())
+	data, err := os.ReadFile(cfg)
+	if err != nil {
+		t.Fatal(err)
+	}
+	hub := fmt.Sprintf("hub: { type: kafka, brokers: [%s], topic: %q, create_topics: { partitions: 1 } }", addr, topic)
+	if err := os.WriteFile(cfg, []byte(strings.Replace(string(data), "hub: { type: postgres }", hub, 1)), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	deleteTopicsLater(t, addr, []string{topic})
+	model := kindtest.ModelDir("taxi")
+	args := []string{"--config", cfg, "--model", model, "--test", "--roles", "api,timers"}
+	const (
+		c1 = "00000000-0000-4000-8000-0000000000c1"
+		d1 = "00000000-0000-4000-8000-0000000000d1"
+		o1 = "00000000-0000-4000-8000-0000000000a1"
+	)
+	cust, drv := "Test actor=Customer:"+c1, "Test actor=Driver:"+d1
+	a, stopA := server(t, args...)
+	defer stopA()
+	must := func(code int, body string) string {
+		t.Helper()
+		if code != 200 {
+			t.Fatalf("%d %s", code, body)
+		}
+		return body
+	}
+	must(call(t, a, "POST", "/api/Customer/"+c1+"/SignUp", cust, `{"phoneNumber":"+79990000000"}`))
+	must(call(t, a, "POST", "/api/Driver/"+d1+"/Register", "Test role=admin",
+		`{"driverName":"John","driverCar":{"plate":"A001AA77","model":"Kia Rio","carClass":"economy"}}`))
+	must(call(t, a, "POST", "/api/Driver/"+d1+"/GoOnline", drv, ``))
+	// The other process starts on the schema the first made; the driver's
+	// app is connected to it.
+	b, stopB := server(t, args...)
+	defer stopB()
+	read, closeWS, err := kindtest.DialWebSocket(context.Background(), "ws"+strings.TrimPrefix(b, "http")+"/api/ws",
+		http.Header{"Sec-WebSocket-Protocol": {"reasonr, test." + base64.RawURLEncoding.EncodeToString([]byte(strings.TrimPrefix(drv, "Test ")))}})
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer closeWS()
+	ride := `{"orderId":"` + o1 + `","orderRoute":{"from":{"lat":55.75,"lon":37.62},"to":{"lat":55.75,"lon":37.62},"distanceKm":3},"requestedClass":"economy"}`
+	must(call(t, a, "POST", "/api/Customer/"+c1+"/OrderTaxi", cust, ride))
+	must(call(t, a, "POST", "/api/Trip/"+o1+"/DriverFound", "Test role=matching", `{"driverId":"`+d1+`"}`))
+	got := make(chan string, 1)
+	go func() {
+		msg, _ := read()
+		got <- string(msg)
+	}()
+	select {
+	case msg := <-got:
+		if !strings.Contains(msg, `"newOffer"`) {
+			t.Fatalf("WebSocket: %s", msg)
+		}
+	case <-time.After(15 * time.Second):
+		t.Fatal("the notification through the Kafka hub did not arrive at the other process")
+	}
 }
