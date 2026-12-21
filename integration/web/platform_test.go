@@ -35,7 +35,7 @@ func TestPlatformUI(t *testing.T) {
 	if _, err := exec.LookPath("npm"); err != nil {
 		t.Skip("no npm")
 	}
-	if _, err := os.Stat(filepath.Join(ui, "node_modules", "@tycheg", "reasonr-vite")); err != nil {
+	if _, err := os.Stat(filepath.Join(ui, "node_modules", "@reasonr", "vite")); err != nil {
 		t.Skip("the packages of the UI build are not installed (make ui)")
 	}
 	if err := probe(); err != nil {
