@@ -5,7 +5,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/tycheg/reasonr-engine/kind/kindtest"
+	"github.com/reasonr-lang/reasonr-engine/kind/kindtest"
 )
 
 // TestExampleConfig: the example configuration builds into an engine.

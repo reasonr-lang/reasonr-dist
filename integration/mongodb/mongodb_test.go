@@ -13,11 +13,11 @@ import (
 	"go.mongodb.org/mongo-driver/v2/mongo"
 	"go.mongodb.org/mongo-driver/v2/mongo/options"
 
-	reasonr "github.com/tycheg/reasonr-compiler"
-	"github.com/tycheg/reasonr-engine/kind"
-	"github.com/tycheg/reasonr-engine/kind/kindtest"
-	"github.com/tycheg/reasonr-engine/port"
-	mongodb "github.com/tycheg/reasonr-mongodb/src"
+	reasonr "github.com/reasonr-lang/reasonr-compiler"
+	"github.com/reasonr-lang/reasonr-engine/kind"
+	"github.com/reasonr-lang/reasonr-engine/kind/kindtest"
+	"github.com/reasonr-lang/reasonr-engine/port"
+	mongodb "github.com/reasonr-lang/reasonr-mongodb/src"
 )
 
 // Tests on a live MongoDB (a replica set): the address is

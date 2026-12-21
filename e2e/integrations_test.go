@@ -25,8 +25,8 @@ import (
 
 	"github.com/twmb/franz-go/pkg/kgo"
 
-	"github.com/tycheg/reasonr-engine/kind/kindtest"
-	reasonrd "github.com/tycheg/reasonr-engine/server"
+	"github.com/reasonr-lang/reasonr-engine/kind/kindtest"
+	reasonrd "github.com/reasonr-lang/reasonr-engine/server"
 )
 
 // engineKey writes the engine's JWT signing key (EC P-256, PKCS #8) to a

@@ -6,16 +6,16 @@ package main
 import (
 	"os"
 
-	_ "github.com/tycheg/reasonr-clickhouse/src"
-	"github.com/tycheg/reasonr-engine/server"
-	_ "github.com/tycheg/reasonr-kafka/src"
-	_ "github.com/tycheg/reasonr-mobile/driver"
-	_ "github.com/tycheg/reasonr-mongodb/src"
-	_ "github.com/tycheg/reasonr-postgres/src"
-	_ "github.com/tycheg/reasonr-stateless/src"
-	_ "github.com/tycheg/reasonr-vault/src"
-	_ "github.com/tycheg/reasonr-web/bundle/src"
-	_ "github.com/tycheg/reasonr-web/driver/src"
+	_ "github.com/reasonr-lang/reasonr-clickhouse/src"
+	"github.com/reasonr-lang/reasonr-engine/server"
+	_ "github.com/reasonr-lang/reasonr-kafka/src"
+	_ "github.com/reasonr-lang/reasonr-mobile/driver"
+	_ "github.com/reasonr-lang/reasonr-mongodb/src"
+	_ "github.com/reasonr-lang/reasonr-postgres/src"
+	_ "github.com/reasonr-lang/reasonr-stateless/src"
+	_ "github.com/reasonr-lang/reasonr-vault/src"
+	_ "github.com/reasonr-lang/reasonr-web/bundle/src"
+	_ "github.com/reasonr-lang/reasonr-web/driver/src"
 )
 
 func main() { os.Exit(server.Main(os.Args[1:])) }

@@ -15,8 +15,8 @@ import (
 
 	"github.com/jackc/pgx/v5"
 
-	"github.com/tycheg/reasonr-engine/kind/kindtest"
-	reasonrd "github.com/tycheg/reasonr-engine/server"
+	"github.com/reasonr-lang/reasonr-engine/kind/kindtest"
+	reasonrd "github.com/reasonr-lang/reasonr-engine/server"
 )
 
 // TestContextMove: the taxi's Dispatch moved from the main PostgreSQL

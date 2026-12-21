@@ -9,11 +9,11 @@ import (
 
 	"github.com/jackc/pgx/v5/pgxpool"
 
-	reasonr "github.com/tycheg/reasonr-compiler"
-	"github.com/tycheg/reasonr-engine/kind"
-	"github.com/tycheg/reasonr-engine/kind/kindtest"
-	"github.com/tycheg/reasonr-engine/port"
-	postgres "github.com/tycheg/reasonr-postgres/src"
+	reasonr "github.com/reasonr-lang/reasonr-compiler"
+	"github.com/reasonr-lang/reasonr-engine/kind"
+	"github.com/reasonr-lang/reasonr-engine/kind/kindtest"
+	"github.com/reasonr-lang/reasonr-engine/port"
+	postgres "github.com/reasonr-lang/reasonr-postgres/src"
 )
 
 // Schema migrations (RFC §32): two model versions on one database.

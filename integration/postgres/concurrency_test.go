@@ -5,10 +5,10 @@ import (
 	"sync"
 	"testing"
 
-	reasonr "github.com/tycheg/reasonr-compiler"
-	"github.com/tycheg/reasonr-engine/kind"
-	"github.com/tycheg/reasonr-engine/kind/kindtest"
-	postgres "github.com/tycheg/reasonr-postgres/src"
+	reasonr "github.com/reasonr-lang/reasonr-compiler"
+	"github.com/reasonr-lang/reasonr-engine/kind"
+	"github.com/reasonr-lang/reasonr-engine/kind/kindtest"
+	postgres "github.com/reasonr-lang/reasonr-postgres/src"
 )
 
 // TestConcurrentCommands: commands of one entity from many goroutines —

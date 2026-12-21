@@ -12,7 +12,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/tycheg/reasonr-engine/kind/kindtest"
+	"github.com/reasonr-lang/reasonr-engine/kind/kindtest"
 )
 
 // TestPlatformUI: a platform's own UI build (testdata/ui: the standard
@@ -43,8 +43,8 @@ func TestPlatformUI(t *testing.T) {
 	}
 	bin := t.TempDir()
 	for _, b := range [][]string{
-		{"-o", filepath.Join(bin, "reasonr"), "github.com/tycheg/reasonr-compiler/cmd/reasonr"},
-		{"-o", filepath.Join(bin, "reasonrd"), "github.com/tycheg/reasonr-dist/cmd/reasonrd"},
+		{"-o", filepath.Join(bin, "reasonr"), "github.com/reasonr-lang/reasonr-compiler/cmd/reasonr"},
+		{"-o", filepath.Join(bin, "reasonrd"), "github.com/reasonr-lang/reasonr-dist/cmd/reasonrd"},
 	} {
 		if out, err := exec.Command("go", append([]string{"build"}, b...)...).CombinedOutput(); err != nil {
 			t.Fatalf("go build %v: %v\n%s", b, err, out)

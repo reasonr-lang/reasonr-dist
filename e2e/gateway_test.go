@@ -10,7 +10,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/tycheg/reasonr-engine/kind/kindtest"
+	"github.com/reasonr-lang/reasonr-engine/kind/kindtest"
 )
 
 // TestGateway: a gateway process (--roles gateway, compiler plan 0049, T4)

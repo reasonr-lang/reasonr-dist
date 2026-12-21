@@ -2,9 +2,9 @@
 // draws a value in the color of its status.
 import { render } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { primitives as std } from "@tycheg/reasonr-std-ui";
+import { primitives as std } from "@reasonr/std-ui";
 import own from "virtual:reasonr/primitives";
-import type { RR } from "@tycheg/reasonr-runtime";
+import type { RR } from "@reasonr/runtime";
 import Tag from "./Tag";
 
 const rr: RR = { root: { "data-rr": "x" }, submit: {}, open: {}, more: {}, input: () => ({}), result: () => ({}), item: () => ({}) };

@@ -24,7 +24,7 @@ ingress:
     codec: json
     log: { requests: true }
     ui:                          # the model's apps: the API /app/… and the runtime /ui/… (RFC §31.4)
-      # dir: ./src/ui/dist       # an own runtime build (@tycheg/reasonr-vite); without dir — the built-in one
+      # dir: ./src/ui/dist       # an own runtime build (@reasonr/vite); without dir — the built-in one
       auth: { oidc: { issuer: https://idp.example.com, client_id: taxi-web, scopes: [openid, profile] } }
 
 auth:

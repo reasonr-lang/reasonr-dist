@@ -1,4 +1,4 @@
-module github.com/tycheg/reasonr-dist
+module github.com/reasonr-lang/reasonr-dist
 
 go 1.27.4
 
@@ -7,18 +7,18 @@ require (
 	github.com/mxschmitt/playwright-go v0.6401.0
 	github.com/twmb/franz-go v1.22.1
 	github.com/twmb/franz-go/pkg/kmsg v1.15.2
-	github.com/tycheg/reasonr-clickhouse v0.7.11
-	github.com/tycheg/reasonr-compiler v0.7.11
-	github.com/tycheg/reasonr-engine v0.7.11
-	github.com/tycheg/reasonr-engine/port v0.7.11
-	github.com/tycheg/reasonr-kafka v0.7.11
-	github.com/tycheg/reasonr-mobile/driver v0.7.11
-	github.com/tycheg/reasonr-mongodb v0.7.11
-	github.com/tycheg/reasonr-postgres v0.7.11
-	github.com/tycheg/reasonr-stateless v0.7.11
-	github.com/tycheg/reasonr-vault v0.7.11
-	github.com/tycheg/reasonr-web/bundle v0.7.11
-	github.com/tycheg/reasonr-web/driver v0.7.11
+	github.com/reasonr-lang/reasonr-clickhouse v0.7.11
+	github.com/reasonr-lang/reasonr-compiler v0.7.11
+	github.com/reasonr-lang/reasonr-engine v0.7.11
+	github.com/reasonr-lang/reasonr-engine/port v0.7.11
+	github.com/reasonr-lang/reasonr-kafka v0.7.11
+	github.com/reasonr-lang/reasonr-mobile/driver v0.7.11
+	github.com/reasonr-lang/reasonr-mongodb v0.7.11
+	github.com/reasonr-lang/reasonr-postgres v0.7.11
+	github.com/reasonr-lang/reasonr-stateless v0.7.11
+	github.com/reasonr-lang/reasonr-vault v0.7.11
+	github.com/reasonr-lang/reasonr-web/bundle v0.7.11
+	github.com/reasonr-lang/reasonr-web/driver v0.7.11
 	go.mongodb.org/mongo-driver/v2 v2.10.1
 )
 
@@ -40,7 +40,7 @@ require (
 	github.com/pierrec/lz4/v4 v4.1.35 // indirect
 	github.com/segmentio/asm v1.2.1 // indirect
 	github.com/shopspring/decimal v1.6.0 // indirect
-	github.com/tycheg/reasonr-web/desktop v0.7.11 // indirect
+	github.com/reasonr-lang/reasonr-web/desktop v0.7.11 // indirect
 	github.com/xdg-go/scram v1.4.0 // indirect
 	github.com/xdg-go/stringprep v1.0.5 // indirect
 	github.com/youmark/pkcs8 v0.0.0-20240726163527-a2c0da244d78 // indirect
