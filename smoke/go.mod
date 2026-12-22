@@ -32,13 +32,13 @@ require (
 	github.com/mxschmitt/playwright-go v0.6401.0 // indirect
 	github.com/paulmach/orb v0.14.0 // indirect
 	github.com/pierrec/lz4/v4 v4.1.35 // indirect
+	github.com/reasonr-lang/reasonr-compiler v0.8.0 // indirect
+	github.com/reasonr-lang/reasonr-engine v0.8.0 // indirect
+	github.com/reasonr-lang/reasonr-web/desktop v0.8.0 // indirect
 	github.com/segmentio/asm v1.2.1 // indirect
 	github.com/shopspring/decimal v1.6.0 // indirect
 	github.com/twmb/franz-go v1.22.1 // indirect
 	github.com/twmb/franz-go/pkg/kmsg v1.15.2 // indirect
-	github.com/reasonr-lang/reasonr-compiler v0.8.0 // indirect
-	github.com/reasonr-lang/reasonr-engine v0.8.0 // indirect
-	github.com/reasonr-lang/reasonr-web/desktop v0.8.0 // indirect
 	github.com/xdg-go/scram v1.4.0 // indirect
 	github.com/xdg-go/stringprep v1.0.5 // indirect
 	github.com/youmark/pkcs8 v0.0.0-20240726163527-a2c0da244d78 // indirect
