@@ -3,15 +3,15 @@ module reasonr.local/smoke
 go 1.27.4
 
 require (
-	github.com/reasonr-lang/reasonr-clickhouse v0.7.11
-	github.com/reasonr-lang/reasonr-engine/port v0.7.11
-	github.com/reasonr-lang/reasonr-kafka v0.7.11
-	github.com/reasonr-lang/reasonr-mongodb v0.7.11
-	github.com/reasonr-lang/reasonr-postgres v0.7.11
-	github.com/reasonr-lang/reasonr-stateless v0.7.11
-	github.com/reasonr-lang/reasonr-vault v0.7.11
-	github.com/reasonr-lang/reasonr-web/bundle v0.7.11
-	github.com/reasonr-lang/reasonr-web/driver v0.7.11
+	github.com/reasonr-lang/reasonr-clickhouse v0.8.0
+	github.com/reasonr-lang/reasonr-engine/port v0.8.0
+	github.com/reasonr-lang/reasonr-kafka v0.8.0
+	github.com/reasonr-lang/reasonr-mongodb v0.8.0
+	github.com/reasonr-lang/reasonr-postgres v0.8.0
+	github.com/reasonr-lang/reasonr-stateless v0.8.0
+	github.com/reasonr-lang/reasonr-vault v0.8.0
+	github.com/reasonr-lang/reasonr-web/bundle v0.8.0
+	github.com/reasonr-lang/reasonr-web/driver v0.8.0
 )
 
 require (
@@ -36,9 +36,9 @@ require (
 	github.com/shopspring/decimal v1.6.0 // indirect
 	github.com/twmb/franz-go v1.22.1 // indirect
 	github.com/twmb/franz-go/pkg/kmsg v1.15.2 // indirect
-	github.com/reasonr-lang/reasonr-compiler v0.7.11 // indirect
-	github.com/reasonr-lang/reasonr-engine v0.7.11 // indirect
-	github.com/reasonr-lang/reasonr-web/desktop v0.7.11 // indirect
+	github.com/reasonr-lang/reasonr-compiler v0.8.0 // indirect
+	github.com/reasonr-lang/reasonr-engine v0.8.0 // indirect
+	github.com/reasonr-lang/reasonr-web/desktop v0.8.0 // indirect
 	github.com/xdg-go/scram v1.4.0 // indirect
 	github.com/xdg-go/stringprep v1.0.5 // indirect
 	github.com/youmark/pkcs8 v0.0.0-20240726163527-a2c0da244d78 // indirect

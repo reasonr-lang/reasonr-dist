@@ -7,15 +7,15 @@
 # The versions are the released ones, the same as in go.mod.
 module: github.com/reasonr-lang/reasonr-dist
 binary: reasonrd
-engine: github.com/reasonr-lang/reasonr-engine v0.7.11
-port: github.com/reasonr-lang/reasonr-engine/port v0.7.11
+engine: github.com/reasonr-lang/reasonr-engine v0.8.0
+port: github.com/reasonr-lang/reasonr-engine/port v0.8.0
 plugins:
-  - github.com/reasonr-lang/reasonr-stateless/src v0.7.11
-  - github.com/reasonr-lang/reasonr-postgres/src v0.7.11
-  - github.com/reasonr-lang/reasonr-clickhouse/src v0.7.11   # the analytics store (compiler plan 0047): first released in 0.7.9
-  - github.com/reasonr-lang/reasonr-mongodb/src v0.7.11
-  - github.com/reasonr-lang/reasonr-kafka/src v0.7.11
-  - github.com/reasonr-lang/reasonr-vault/src v0.7.11
-  - github.com/reasonr-lang/reasonr-web/bundle/src v0.7.11
-  - github.com/reasonr-lang/reasonr-web/driver/src v0.7.11
-  - github.com/reasonr-lang/reasonr-mobile/driver v0.7.11
+  - github.com/reasonr-lang/reasonr-stateless/src v0.8.0
+  - github.com/reasonr-lang/reasonr-postgres/src v0.8.0
+  - github.com/reasonr-lang/reasonr-clickhouse/src v0.8.0   # the analytics store (compiler plan 0047): first released in 0.7.9
+  - github.com/reasonr-lang/reasonr-mongodb/src v0.8.0
+  - github.com/reasonr-lang/reasonr-kafka/src v0.8.0
+  - github.com/reasonr-lang/reasonr-vault/src v0.8.0
+  - github.com/reasonr-lang/reasonr-web/bundle/src v0.8.0
+  - github.com/reasonr-lang/reasonr-web/driver/src v0.8.0
+  - github.com/reasonr-lang/reasonr-mobile/driver v0.8.0
