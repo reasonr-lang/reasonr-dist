@@ -17,9 +17,9 @@ import (
 	"github.com/twmb/franz-go/pkg/kgo"
 	"github.com/twmb/franz-go/pkg/kmsg"
 
-	"github.com/tycheg/reasonr-engine/kind/kindtest"
-	reasonrd "github.com/tycheg/reasonr-engine/server"
-	_ "github.com/tycheg/reasonr-kafka/src"
+	"github.com/reasonr-lang/reasonr-engine/kind/kindtest"
+	reasonrd "github.com/reasonr-lang/reasonr-engine/server"
+	_ "github.com/reasonr-lang/reasonr-kafka/src"
 )
 
 // listTopics returns the topics that reasonrd topics --format json names

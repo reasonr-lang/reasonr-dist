@@ -13,8 +13,8 @@ import (
 
 	"github.com/jackc/pgx/v5"
 
-	"github.com/tycheg/reasonr-engine/kind/kindtest"
-	reasonrd "github.com/tycheg/reasonr-engine/server"
+	"github.com/reasonr-lang/reasonr-engine/kind/kindtest"
+	reasonrd "github.com/reasonr-lang/reasonr-engine/server"
 )
 
 // End-to-end tests of reasonrd on PostgreSQL (REASONR_TEST_POSTGRES): the

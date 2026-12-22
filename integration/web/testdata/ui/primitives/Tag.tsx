@@ -2,7 +2,7 @@
 // enumeration values in color (the order and driver statuses). It overrides
 // the standard catalog's Tag; the model layout does not change.
 import { Tag as ATag } from "antd";
-import { useLabel } from "@tycheg/reasonr-runtime";
+import { useLabel } from "@reasonr/runtime";
 import type { TagProps } from "../types";
 
 const colors: Record<string, string> = {

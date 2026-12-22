@@ -4,11 +4,11 @@ import (
 	"context"
 	"testing"
 
-	reasonr "github.com/tycheg/reasonr-compiler"
-	"github.com/tycheg/reasonr-engine/kind"
-	"github.com/tycheg/reasonr-engine/kind/kindtest"
-	"github.com/tycheg/reasonr-engine/port"
-	postgres "github.com/tycheg/reasonr-postgres/src"
+	reasonr "github.com/reasonr-lang/reasonr-compiler"
+	"github.com/reasonr-lang/reasonr-engine/kind"
+	"github.com/reasonr-lang/reasonr-engine/kind/kindtest"
+	"github.com/reasonr-lang/reasonr-engine/port"
+	postgres "github.com/reasonr-lang/reasonr-postgres/src"
 )
 
 // TestScenarios: the acceptance tests of the RFC examples (the taxi with

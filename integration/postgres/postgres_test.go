@@ -11,10 +11,10 @@ import (
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgxpool"
 
-	"github.com/tycheg/reasonr-engine/kind"
-	"github.com/tycheg/reasonr-engine/kind/kindtest"
-	"github.com/tycheg/reasonr-engine/port"
-	postgres "github.com/tycheg/reasonr-postgres/src"
+	"github.com/reasonr-lang/reasonr-engine/kind"
+	"github.com/reasonr-lang/reasonr-engine/kind/kindtest"
+	"github.com/reasonr-lang/reasonr-engine/port"
+	postgres "github.com/reasonr-lang/reasonr-postgres/src"
 )
 
 // Tests on a live PostgreSQL: the address is REASONR_TEST_POSTGRES

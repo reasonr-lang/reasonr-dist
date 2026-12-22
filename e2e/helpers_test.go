@@ -5,7 +5,7 @@ package e2e
 import (
 	"testing"
 
-	"github.com/tycheg/reasonr-engine/kind/kindtest"
+	"github.com/reasonr-lang/reasonr-engine/kind/kindtest"
 )
 
 // server runs reasonrd and returns its address and the stop function.

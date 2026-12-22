@@ -9,14 +9,14 @@ GO ?= go
 # REASONR_TEST_MONGODB, REASONR_TEST_KAFKA and REASONR_TEST_VAULT are set
 # (make pg-up mongo-up kafka-up vault-up; the addresses are in the README);
 # the browser tests need Chromium (reasonrd web install) and make ui.
-COMPILER = $$($(GO) list -m -f '{{.Dir}}' github.com/tycheg/reasonr-compiler)
+COMPILER = $$($(GO) list -m -f '{{.Dir}}' github.com/reasonr-lang/reasonr-compiler)
 UI = integration/web/testdata/ui
 # The official build (plan 0024): the archive name, the platform of the Go
 # command, the image.
 VERSION ?= dev
 OS = $$($(GO) env GOOS)
 ARCH = $$($(GO) env GOARCH)
-IMAGE ?= ghcr.io/tycheg/reasonrd
+IMAGE ?= ghcr.io/reasonr-lang/reasonrd
 
 .PHONY: all check modules main main-check install-check ui fmt-check vet lint test test-flags test-race install release smoke image pg-up pg-down mongo-up mongo-down kafka-up kafka-down vault-up vault-down
 
@@ -25,17 +25,17 @@ all: check
 check: fmt-check vet lint main-check install-check test
 
 modules:
-	$(GO) build -o bin/reasonr github.com/tycheg/reasonr-compiler/cmd/reasonr
+	$(GO) build -o bin/reasonr github.com/reasonr-lang/reasonr-compiler/cmd/reasonr
 	cd "$(COMPILER)/examples/taxi" && $(CURDIR)/bin/reasonr mod download
 
 # cmd/reasonrd/main.go matches the manifest; main regenerates it.
 main-check:
-	$(GO) run github.com/tycheg/reasonr-engine/cmd/reasonr-build -f components.yaml --main cmd/reasonrd/main.go --check
+	$(GO) run github.com/reasonr-lang/reasonr-engine/cmd/reasonr-build -f components.yaml --main cmd/reasonrd/main.go --check
 
 main:
-	$(GO) run github.com/tycheg/reasonr-engine/cmd/reasonr-build -f components.yaml --main cmd/reasonrd/main.go
+	$(GO) run github.com/reasonr-lang/reasonr-engine/cmd/reasonr-build -f components.yaml --main cmd/reasonrd/main.go
 
-# go install github.com/tycheg/reasonr-dist/cmd/reasonrd@vX.Y.Z refuses a
+# go install github.com/reasonr-lang/reasonr-dist/cmd/reasonrd@vX.Y.Z refuses a
 # module whose go.mod replaces or excludes modules: versions are pinned by
 # requirements.
 install-check:
@@ -79,7 +79,7 @@ release:
 
 # The release check: the plugin of smoke/ built for bin/reasonrd loads into it.
 smoke:
-	$(GO) run github.com/tycheg/reasonr-engine/cmd/reasonr-build -f smoke/plugin.yaml --host bin/reasonrd -o bin/smoke.so
+	$(GO) run github.com/reasonr-lang/reasonr-engine/cmd/reasonr-build -f smoke/plugin.yaml --host bin/reasonrd -o bin/smoke.so
 	bin/reasonrd plugin-smoke --plugin bin/smoke.so
 
 # The image of the linux build bin/reasonrd (make release on linux).

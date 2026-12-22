@@ -9,7 +9,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/tycheg/reasonr-engine/kind/kindtest"
+	"github.com/reasonr-lang/reasonr-engine/kind/kindtest"
 )
 
 // TestDevPostgres: reasonrd dev with a platform's debugging configuration

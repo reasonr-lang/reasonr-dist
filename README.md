@@ -1,21 +1,23 @@
 # ReasonR distribution
 
-The standard `reasonrd`: the [engine](https://github.com/tycheg/reasonr-engine) with the official plugins — the engine kind [stateless](https://github.com/tycheg/reasonr-stateless), the [PostgreSQL](https://github.com/tycheg/reasonr-postgres), [ClickHouse](https://github.com/tycheg/reasonr-clickhouse) (the analytics), [MongoDB](https://github.com/tycheg/reasonr-mongodb) and [Kafka](https://github.com/tycheg/reasonr-kafka) adapters, the [Vault](https://github.com/tycheg/reasonr-vault) KMS, the [web](https://github.com/tycheg/reasonr-web) bundle and test driver. Nothing requires this module: it requires everything (plan 0022, decision 6).
+[![CI](https://github.com/reasonr-lang/reasonr-dist/actions/workflows/ci.yml/badge.svg)](https://github.com/reasonr-lang/reasonr-dist/actions/workflows/ci.yml) [![coverage](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Freasonr-lang%2Freasonr-site%2Fstatus%2Freasonr-dist%2Fcoverage.json)](https://reasonr.dev/status/) [![tests](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Freasonr-lang%2Freasonr-site%2Fstatus%2Freasonr-dist%2Ftests.json)](https://reasonr.dev/status/) [![release](https://img.shields.io/github/v/tag/reasonr-lang/reasonr-dist?filter=v*&label=release)](https://github.com/reasonr-lang/reasonr-dist/tags) [![license](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE) [![Go reference](https://pkg.go.dev/badge/github.com/reasonr-lang/reasonr-dist.svg)](https://pkg.go.dev/github.com/reasonr-lang/reasonr-dist)
 
-The official builds (plan 0024) are on the [releases](https://github.com/tycheg/reasonr-dist/releases) — linux/amd64, linux/arm64 (glibc 2.36+) and darwin/arm64, with `SHA256SUMS` signed by cosign keyless — and in the image `ghcr.io/tycheg/reasonrd`. They are built with cgo and `-trimpath` and load binary plugins (`plugins:` in `engine.yaml`, the [engine README](https://github.com/tycheg/reasonr-engine#binary-plugins)):
+The standard `reasonrd`: the [engine](https://github.com/reasonr-lang/reasonr-engine) with the official plugins — the engine kind [stateless](https://github.com/reasonr-lang/reasonr-stateless), the [PostgreSQL](https://github.com/reasonr-lang/reasonr-postgres), [ClickHouse](https://github.com/reasonr-lang/reasonr-clickhouse) (the analytics), [MongoDB](https://github.com/reasonr-lang/reasonr-mongodb) and [Kafka](https://github.com/reasonr-lang/reasonr-kafka) adapters, the [Vault](https://github.com/reasonr-lang/reasonr-vault) KMS, the [web](https://github.com/reasonr-lang/reasonr-web) bundle and test driver. Nothing requires this module: it requires everything (plan 0022, decision 6).
+
+The official builds (plan 0024) are on the [releases](https://github.com/reasonr-lang/reasonr-dist/releases) — linux/amd64, linux/arm64 (glibc 2.36+) and darwin/arm64, with `SHA256SUMS` signed by cosign keyless — and in the image `ghcr.io/reasonr-lang/reasonrd`. They are built with cgo and `-trimpath` and load binary plugins (`plugins:` in `engine.yaml`, the [engine README](https://github.com/reasonr-lang/reasonr-engine#binary-plugins)):
 
 ```bash
 v=0.7.11; a=reasonrd_${v}_$(go env GOOS)_$(go env GOARCH).tar.gz
-curl -fsSLO https://github.com/tycheg/reasonr-dist/releases/download/v$v/$a
-for f in SHA256SUMS SHA256SUMS.sigstore.json; do curl -fsSLO https://github.com/tycheg/reasonr-dist/releases/download/v$v/$f; done
-id=https://github.com/tycheg/reasonr-dist/.github/workflows/release.yml@refs/tags/v$v
+curl -fsSLO https://github.com/reasonr-lang/reasonr-dist/releases/download/v$v/$a
+for f in SHA256SUMS SHA256SUMS.sigstore.json; do curl -fsSLO https://github.com/reasonr-lang/reasonr-dist/releases/download/v$v/$f; done
+id=https://github.com/reasonr-lang/reasonr-dist/.github/workflows/release.yml@refs/tags/v$v
 cosign verify-blob --bundle SHA256SUMS.sigstore.json --certificate-identity $id \
   --certificate-oidc-issuer https://token.actions.githubusercontent.com SHA256SUMS   # from 0.7.7
 grep " $a$" SHA256SUMS | shasum -a 256 -c -
 tar -xzf $a reasonrd
-docker pull ghcr.io/tycheg/reasonrd:$v
-cosign verify --certificate-identity $id --certificate-oidc-issuer https://token.actions.githubusercontent.com ghcr.io/tycheg/reasonrd:$v
-go install github.com/tycheg/reasonr-dist/cmd/reasonrd@latest   # from source: a plugin for it is built with reasonr-build --host
+docker pull ghcr.io/reasonr-lang/reasonrd:$v
+cosign verify --certificate-identity $id --certificate-oidc-issuer https://token.actions.githubusercontent.com ghcr.io/reasonr-lang/reasonrd:$v
+go install github.com/reasonr-lang/reasonr-dist/cmd/reasonrd@latest   # from source: a plugin for it is built with reasonr-build --host
 ```
 
 | What | Where |
@@ -40,4 +42,4 @@ make image                              # the image of a linux build (on linux)
 
 A new version of a plugin is a version in `components.yaml` and `go.mod`; the tests of the distribution run every plugin on the example models.
 
-A release is a tag `vX.Y.Z`: its workflow publishes the official builds to the GitHub release and the image `ghcr.io/tycheg/reasonrd:X.Y.Z` (and `:latest`), both signed by cosign keyless with the workflow's identity on the tag (no key to keep; the signatures are in the public transparency log).
+A release is a tag `vX.Y.Z`: its workflow publishes the official builds to the GitHub release and the image `ghcr.io/reasonr-lang/reasonrd:X.Y.Z` (and `:latest`), both signed by cosign keyless with the workflow's identity on the tag (no key to keep; the signatures are in the public transparency log).

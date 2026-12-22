@@ -11,8 +11,8 @@ import (
 
 	"github.com/jackc/pgx/v5"
 
-	"github.com/tycheg/reasonr-engine/kind/kindtest"
-	reasonrd "github.com/tycheg/reasonr-engine/server"
+	"github.com/reasonr-lang/reasonr-engine/kind/kindtest"
+	reasonrd "github.com/reasonr-lang/reasonr-engine/server"
 )
 
 // TestSplitContexts checks extracting a bounded context (RFC §23.2): two

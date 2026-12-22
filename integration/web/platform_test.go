@@ -12,7 +12,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/tycheg/reasonr-engine/kind/kindtest"
+	"github.com/reasonr-lang/reasonr-engine/kind/kindtest"
 )
 
 // TestPlatformUI: a platform's own UI build (testdata/ui: the standard
@@ -35,7 +35,7 @@ func TestPlatformUI(t *testing.T) {
 	if _, err := exec.LookPath("npm"); err != nil {
 		t.Skip("no npm")
 	}
-	if _, err := os.Stat(filepath.Join(ui, "node_modules", "@tycheg", "reasonr-vite")); err != nil {
+	if _, err := os.Stat(filepath.Join(ui, "node_modules", "@reasonr", "vite")); err != nil {
 		t.Skip("the packages of the UI build are not installed (make ui)")
 	}
 	if err := probe(); err != nil {
@@ -43,8 +43,8 @@ func TestPlatformUI(t *testing.T) {
 	}
 	bin := t.TempDir()
 	for _, b := range [][]string{
-		{"-o", filepath.Join(bin, "reasonr"), "github.com/tycheg/reasonr-compiler/cmd/reasonr"},
-		{"-o", filepath.Join(bin, "reasonrd"), "github.com/tycheg/reasonr-dist/cmd/reasonrd"},
+		{"-o", filepath.Join(bin, "reasonr"), "github.com/reasonr-lang/reasonr-compiler/cmd/reasonr"},
+		{"-o", filepath.Join(bin, "reasonrd"), "github.com/reasonr-lang/reasonr-dist/cmd/reasonrd"},
 	} {
 		if out, err := exec.Command("go", append([]string{"build"}, b...)...).CombinedOutput(); err != nil {
 			t.Fatalf("go build %v: %v\n%s", b, err, out)

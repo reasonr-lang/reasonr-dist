@@ -16,7 +16,7 @@ import (
 
 	"github.com/mxschmitt/playwright-go"
 
-	"github.com/tycheg/reasonr-engine/kind/kindtest"
+	"github.com/reasonr-lang/reasonr-engine/kind/kindtest"
 )
 
 // TestTaxi: the taxi tests through the UI in a browser on a reasonrd --test
@@ -32,7 +32,7 @@ func TestTaxi(t *testing.T) {
 	}
 	taxi := kindtest.ModelDir("taxi")
 	bin := filepath.Join(t.TempDir(), "reasonrd")
-	build := exec.Command("go", "build", "-o", bin, "github.com/tycheg/reasonr-dist/cmd/reasonrd")
+	build := exec.Command("go", "build", "-o", bin, "github.com/reasonr-lang/reasonr-dist/cmd/reasonrd")
 	if b, err := build.CombinedOutput(); err != nil {
 		t.Fatalf("building reasonrd: %v\n%s", err, b)
 	}
@@ -186,7 +186,7 @@ func TestReports(t *testing.T) {
 		t.Skipf("no browser: %v (reasonrd web install)", err)
 	}
 	bin := filepath.Join(t.TempDir(), "reasonrd")
-	build := exec.Command("go", "build", "-o", bin, "github.com/tycheg/reasonr-dist/cmd/reasonrd")
+	build := exec.Command("go", "build", "-o", bin, "github.com/reasonr-lang/reasonr-dist/cmd/reasonrd")
 	if b, err := build.CombinedOutput(); err != nil {
 		t.Fatalf("building reasonrd: %v\n%s", err, b)
 	}

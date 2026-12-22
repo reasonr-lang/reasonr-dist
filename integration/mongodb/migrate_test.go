@@ -9,11 +9,11 @@ import (
 
 	"go.mongodb.org/mongo-driver/v2/bson"
 
-	reasonr "github.com/tycheg/reasonr-compiler"
-	"github.com/tycheg/reasonr-engine/kind"
-	"github.com/tycheg/reasonr-engine/kind/kindtest"
-	"github.com/tycheg/reasonr-engine/port"
-	mongodb "github.com/tycheg/reasonr-mongodb/src"
+	reasonr "github.com/reasonr-lang/reasonr-compiler"
+	"github.com/reasonr-lang/reasonr-engine/kind"
+	"github.com/reasonr-lang/reasonr-engine/kind/kindtest"
+	"github.com/reasonr-lang/reasonr-engine/port"
+	mongodb "github.com/reasonr-lang/reasonr-mongodb/src"
 )
 
 const itemV1 = "role admin\n\naggregate Item\n  id string\n  code string\n  qty int\n\n  command(admin) Put(itemCode string, itemQty int)\n    put(itemCode: itemCode, itemQty: itemQty)\n\n  event put(itemCode string, itemQty int)\n    code = itemCode\n    qty = itemQty\n"
