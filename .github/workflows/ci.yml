@@ -49,6 +49,10 @@ jobs:
         run: make release smoke
       - name: test
         run: make test-race
+      # The module's one package is cmd/reasonrd, generated from
+      # components.yaml; the tests build it and drive the binary from
+      # outside, so its coverage is 0 by construction: the badge shows the
+      # tests' number, the code is covered in the repositories it links.
       - name: the coverage and the tests' numbers for the badges (plan 0061, C3)
         if: github.ref == 'refs/heads/main'
         run: go test -coverpkg=./... -coverprofile=cover.out -json ./... > test.json
