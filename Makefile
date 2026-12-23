@@ -149,6 +149,9 @@ acceptance: modules ui
 # modules from the module cache, offline, and keeps its build cache in
 # ~/.reasonr-cd.
 GO_IMAGE ?= golang:1.27.4-bookworm
+# A worktree's .git names the checkout's: the container sees it at the same
+# path, so the build stamps the same commit as on the host.
+GIT_COMMON = $(abspath $(shell git rev-parse --git-common-dir))
 artifacts:
 	@test -n "$(REASONR_ARTIFACTS)" && test -n "$(VERSION)" || { echo "REASONR_ARTIFACTS and VERSION"; exit 1; }
 	$(GO) mod download
@@ -156,7 +159,7 @@ artifacts:
 	cp bin/darwin-arm64/reasonrd_$(VERSION)_darwin_arm64.tar.gz "$(REASONR_ARTIFACTS)/"
 	for a in arm64 amd64; do \
 	  mkdir -p $(HOME)/.reasonr-cd/gocache-linux-$$a && \
-	  docker run --rm --label dev.reasonr.cd=1 --platform linux/$$a -v "$(CURDIR)":/src -v "$$($(GO) env GOMODCACHE)":/gomod \
+	  docker run --rm --label dev.reasonr.cd=1 --platform linux/$$a -v "$(CURDIR)":/src -v "$(GIT_COMMON)":"$(GIT_COMMON)":ro -v "$$($(GO) env GOMODCACHE)":/gomod \
 	    -v $(HOME)/.reasonr-cd/gocache-linux-$$a:/gocache -e GOMODCACHE=/gomod -e GOCACHE=/gocache -e GOPROXY=off -e GOSUMDB=off -e GOFLAGS=-mod=mod -e GOWORK=off \
 	    -w /src $(GO_IMAGE) sh -c "git config --global --add safe.directory /src && make release smoke BIN=bin/linux-$$a VERSION=$(VERSION)" && \
 	  cp bin/linux-$$a/reasonrd_$(VERSION)_linux_$$a.tar.gz "$(REASONR_ARTIFACTS)/" & \
