@@ -7,7 +7,7 @@ import own from "virtual:reasonr/primitives";
 import type { RR } from "@reasonr/runtime";
 import Tag from "./Tag";
 
-const rr: RR = { root: { "data-rr": "x" }, submit: {}, open: {}, more: {}, input: () => ({}), result: () => ({}), item: () => ({}) };
+const rr: RR = { root: { "data-rr": "x" }, submit: {}, open: {}, more: {}, input: () => ({}), result: () => ({}), item: () => ({}), holds: () => ({}), calls: () => ({}) };
 
 describe("taxi Tag", () => {
   it("overrides the standard catalog Tag", () => {

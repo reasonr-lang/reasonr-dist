@@ -41,9 +41,13 @@ main:
 install-check:
 	@if grep -qE '^[[:space:]]*(replace|exclude)\b' go.mod; then echo "go.mod: replace and exclude break go install of reasonrd"; exit 1; fi
 
-# The packages of the platform UI build of TestPlatformUI (from npm).
+# The packages of the platform UI build of TestPlatformUI (from npm), of
+# the compiler's version: its types name what that runtime exports, and the
+# lock keeps the last release's (a release serves its own packages).
+FRAMEWORK = $$($(GO) list -m -f '{{.Version}}' github.com/reasonr-lang/reasonr-compiler | sed 's/^v//')
 ui:
-	cd $(UI) && npm ci --no-audit --no-fund
+	cd $(UI) && npm ci --no-audit --no-fund && \
+	  npm install --no-save --no-audit --no-fund @reasonr/runtime@$(FRAMEWORK) @reasonr/std-ui@$(FRAMEWORK) @reasonr/vite@$(FRAMEWORK)
 
 fmt-check:
 	@out=$$(gofmt -l . | grep -v node_modules); if [ -n "$$out" ]; then echo "gofmt needed:"; echo "$$out"; exit 1; fi
@@ -73,14 +77,17 @@ install:
 # The official build of reasonrd for the platform of the Go command: the Go
 # of go.mod, -trimpath and cgo — a binary plugin built for it with
 # reasonr-build --host loads (plan 0024) — and its archive with the license.
+# BIN: the directory of the build (bin).
+BIN ?= bin
 release:
-	CGO_ENABLED=1 $(GO) build -trimpath -o bin/reasonrd ./cmd/reasonrd
-	tar -czf bin/reasonrd_$(VERSION)_$(OS)_$(ARCH).tar.gz -C bin reasonrd -C .. LICENSE README.md
+	mkdir -p $(BIN)
+	CGO_ENABLED=1 $(GO) build -trimpath -o $(BIN)/reasonrd ./cmd/reasonrd
+	tar -czf $(BIN)/reasonrd_$(VERSION)_$(OS)_$(ARCH).tar.gz -C $(BIN) reasonrd -C $(CURDIR) LICENSE README.md
 
-# The release check: the plugin of smoke/ built for bin/reasonrd loads into it.
+# The release check: the plugin of smoke/ built for $(BIN)/reasonrd loads into it.
 smoke:
-	$(GO) run github.com/reasonr-lang/reasonr-engine/cmd/reasonr-build -f smoke/plugin.yaml --host bin/reasonrd -o bin/smoke.so
-	bin/reasonrd plugin-smoke --plugin bin/smoke.so
+	$(GO) run github.com/reasonr-lang/reasonr-engine/cmd/reasonr-build -f smoke/plugin.yaml --host $(BIN)/reasonrd -o $(BIN)/smoke.so
+	$(BIN)/reasonrd plugin-smoke --plugin $(BIN)/smoke.so
 
 # The image of the linux build bin/reasonrd (make release on linux).
 image:
@@ -125,3 +132,42 @@ vault-up:
 
 vault-down:
 	docker rm -f reasonr-vault
+
+# The stages of continuous delivery (reasonr-release): commit — the fast
+# checks, no service and no browser (go test -short), run before every
+# commit by .githooks/pre-commit (git config core.hooksPath .githooks)
+# and first in a release, every repository at once; acceptance — the
+# end-to-end tests against the services (REASONR_TEST_*) and through the
+# UI in Chromium (reasonrd web install), after it.
+.PHONY: commit acceptance artifacts
+commit: fmt-check vet lint main-check install-check modules
+	$(GO) test -short -count=1 ./...
+acceptance: modules ui
+	$(GO) test -count=1 ./e2e/ ./integration/...
+
+# The candidate's artifacts, into REASONR_ARTIFACTS (the release's commit
+# stage builds them once; the release publishes them): the official
+# reasonrd for darwin/arm64 here and for linux/arm64 and linux/amd64 in
+# $(GO_IMAGE) (Debian 12, glibc 2.36; amd64 emulated), each with the
+# binary plugin of smoke/ built for it loaded. The container takes the
+# modules from the module cache, offline, and keeps its build cache in
+# ~/.reasonr-cd.
+GO_IMAGE ?= golang:1.27.4-bookworm
+# A worktree's .git names the checkout's: the container sees it at the same
+# path, so the build stamps the same commit as on the host. The linux build
+# caches outlive a candidate, and Go indexes a module's files there by its
+# version alone: without the index, a later candidate of the same version
+# builds its own files.
+GIT_COMMON = $(abspath $(shell git rev-parse --git-common-dir))
+artifacts:
+	@test -n "$(REASONR_ARTIFACTS)" && test -n "$(VERSION)" || { echo "REASONR_ARTIFACTS and VERSION"; exit 1; }
+	$(GO) mod download
+	$(MAKE) release smoke BIN=bin/darwin-arm64 VERSION=$(VERSION)
+	cp bin/darwin-arm64/reasonrd_$(VERSION)_darwin_arm64.tar.gz "$(REASONR_ARTIFACTS)/"
+	for a in arm64 amd64; do \
+	  mkdir -p $(HOME)/.reasonr-cd/gocache-linux-$$a && \
+	  docker run --rm --label dev.reasonr.cd=1 --platform linux/$$a -v "$(CURDIR)":/src -v "$(GIT_COMMON)":"$(GIT_COMMON)":ro -v "$$($(GO) env GOMODCACHE)":/gomod \
+	    -v $(HOME)/.reasonr-cd/gocache-linux-$$a:/gocache -e GOMODCACHE=/gomod -e GOCACHE=/gocache -e GOPROXY=off -e GOSUMDB=off -e GOFLAGS=-mod=mod -e GOWORK=off -e GODEBUG=goindex=0 \
+	    -w /src $(GO_IMAGE) sh -c "git config --global --add safe.directory /src && make release smoke BIN=bin/linux-$$a VERSION=$(VERSION)" && \
+	  cp bin/linux-$$a/reasonrd_$(VERSION)_linux_$$a.tar.gz "$(REASONR_ARTIFACTS)/" & \
+	done; wait; test -f "$(REASONR_ARTIFACTS)/reasonrd_$(VERSION)_linux_arm64.tar.gz" && test -f "$(REASONR_ARTIFACTS)/reasonrd_$(VERSION)_linux_amd64.tar.gz"
