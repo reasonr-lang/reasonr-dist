@@ -41,9 +41,13 @@ main:
 install-check:
 	@if grep -qE '^[[:space:]]*(replace|exclude)\b' go.mod; then echo "go.mod: replace and exclude break go install of reasonrd"; exit 1; fi
 
-# The packages of the platform UI build of TestPlatformUI (from npm).
+# The packages of the platform UI build of TestPlatformUI (from npm), of
+# the compiler's version: its types name what that runtime exports, and the
+# lock keeps the last release's (a release serves its own packages).
+FRAMEWORK = $$($(GO) list -m -f '{{.Version}}' github.com/reasonr-lang/reasonr-compiler | sed 's/^v//')
 ui:
-	cd $(UI) && npm ci --no-audit --no-fund
+	cd $(UI) && npm ci --no-audit --no-fund && \
+	  npm install --no-save --no-audit --no-fund @reasonr/runtime@$(FRAMEWORK) @reasonr/std-ui@$(FRAMEWORK) @reasonr/vite@$(FRAMEWORK)
 
 fmt-check:
 	@out=$$(gofmt -l . | grep -v node_modules); if [ -n "$$out" ]; then echo "gofmt needed:"; echo "$$out"; exit 1; fi
