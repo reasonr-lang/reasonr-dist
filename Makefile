@@ -150,7 +150,10 @@ acceptance: modules ui
 # ~/.reasonr-cd.
 GO_IMAGE ?= golang:1.27.4-bookworm
 # A worktree's .git names the checkout's: the container sees it at the same
-# path, so the build stamps the same commit as on the host.
+# path, so the build stamps the same commit as on the host. The linux build
+# caches outlive a candidate, and Go indexes a module's files there by its
+# version alone: without the index, a later candidate of the same version
+# builds its own files.
 GIT_COMMON = $(abspath $(shell git rev-parse --git-common-dir))
 artifacts:
 	@test -n "$(REASONR_ARTIFACTS)" && test -n "$(VERSION)" || { echo "REASONR_ARTIFACTS and VERSION"; exit 1; }
@@ -160,7 +163,7 @@ artifacts:
 	for a in arm64 amd64; do \
 	  mkdir -p $(HOME)/.reasonr-cd/gocache-linux-$$a && \
 	  docker run --rm --label dev.reasonr.cd=1 --platform linux/$$a -v "$(CURDIR)":/src -v "$(GIT_COMMON)":"$(GIT_COMMON)":ro -v "$$($(GO) env GOMODCACHE)":/gomod \
-	    -v $(HOME)/.reasonr-cd/gocache-linux-$$a:/gocache -e GOMODCACHE=/gomod -e GOCACHE=/gocache -e GOPROXY=off -e GOSUMDB=off -e GOFLAGS=-mod=mod -e GOWORK=off \
+	    -v $(HOME)/.reasonr-cd/gocache-linux-$$a:/gocache -e GOMODCACHE=/gomod -e GOCACHE=/gocache -e GOPROXY=off -e GOSUMDB=off -e GOFLAGS=-mod=mod -e GOWORK=off -e GODEBUG=goindex=0 \
 	    -w /src $(GO_IMAGE) sh -c "git config --global --add safe.directory /src && make release smoke BIN=bin/linux-$$a VERSION=$(VERSION)" && \
 	  cp bin/linux-$$a/reasonrd_$(VERSION)_linux_$$a.tar.gz "$(REASONR_ARTIFACTS)/" & \
 	done; wait; test -f "$(REASONR_ARTIFACTS)/reasonrd_$(VERSION)_linux_arm64.tar.gz" && test -f "$(REASONR_ARTIFACTS)/reasonrd_$(VERSION)_linux_amd64.tar.gz"
