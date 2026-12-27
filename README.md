@@ -20,6 +20,8 @@ cosign verify --certificate-identity $id --certificate-oidc-issuer https://token
 go install github.com/reasonr-lang/reasonr-dist/cmd/reasonrd@latest   # from source: a plugin for it is built with reasonr-build --host
 ```
 
+**Offline.** `make offline VERSION=… PROJECTS=… NPM=… IMAGES=…` (`scripts/offline.sh`) builds, online, one archive for a contour with no network: `reasonr` and `reasonrd`, the model modules the projects require, the web driver's Node driver and browsers, the npm cache of the UI builds, the images (`docker save`), the documentation, `env.sh` that points every tool at the bundle and keeps them offline (`GOPROXY=off`, npm offline), a `MANIFEST` of checksums. ReasonR has no license server and calls nowhere: its license is in the bundle. `make offline-check MODEL=… CUSTOMER=…` checks and tests a model and a customer's project against its package with the network denied (macOS `sandbox-exec`).
+
 | What | Where |
 |---|---|
 | The manifest of the official set: the engine, the contract of plugins and the plugins with their versions | `components.yaml` |

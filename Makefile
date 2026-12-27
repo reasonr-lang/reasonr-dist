@@ -18,7 +18,7 @@ OS = $$($(GO) env GOOS)
 ARCH = $$($(GO) env GOARCH)
 IMAGE ?= ghcr.io/reasonr-lang/reasonrd
 
-.PHONY: all check modules main main-check install-check ui fmt-check vet lint test test-flags test-race install release smoke image pg-up pg-down mongo-up mongo-down kafka-up kafka-down vault-up vault-down
+.PHONY: all check modules main main-check install-check ui fmt-check vet lint test test-flags test-race install release offline offline-check smoke image pg-up pg-down mongo-up mongo-down kafka-up kafka-down vault-up vault-down
 
 all: check
 
@@ -83,6 +83,16 @@ release:
 	mkdir -p $(BIN)
 	CGO_ENABLED=1 $(GO) build -trimpath -o $(BIN)/reasonrd ./cmd/reasonrd
 	tar -czf $(BIN)/reasonrd_$(VERSION)_$(OS)_$(ARCH).tar.gz -C $(BIN) reasonrd -C $(CURDIR) LICENSE README.md
+
+# The offline bundle of this version for the platform of the Go command
+# (compiler plan 0068): the tools, the model modules of PROJECTS, the web
+# driver's browsers, the npm cache of NPM's UI builds, IMAGES, the docs —
+# scripts/offline.sh; offline-check runs a model with the network denied.
+offline:
+	scripts/offline.sh -o $(BIN) --version $(VERSION) --browsers $(foreach p,$(PROJECTS),--project $(p)) $(foreach n,$(NPM),--npm $(n)) $(if $(IMAGES),--images $(IMAGES))
+
+offline-check:
+	scripts/offline-check.sh $(BIN)/reasonr-offline-$(VERSION)-$(OS)-$(ARCH) $(MODEL) $(CUSTOMER)
 
 # The release check: the plugin of smoke/ built for $(BIN)/reasonrd loads into it.
 smoke:
